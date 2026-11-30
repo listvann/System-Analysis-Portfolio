@@ -27,6 +27,7 @@ A comprehensive "To-Be" system design case focused on transitioning to a paperle
 * [As-Is & To-Be Process Modeling (BPMN 2.0)](project-lis/business-processes_en.md) — shift from paper logs to barcode scanning and reagent lot tracking.
 * [User Stories & Use Cases](requirements/use-cases_en.md) — specimen accessioning, result validation flows, and acceptance criteria.
 * [Non-Functional Requirements (NFR)](requirements/nfr_en.md) — morning peak performance, EHR outage resilience, and HIPAA / GDPR data safeguards.
+* [BSA & Data View for LIS Integration](project-lis/bsa-data-overview_en.md) – operational metrics, TAT/SLA, data quality checks, and business value of the LIS-to-EHR workflow.
 
 **System Architecture & Integration Design:**
 * [Database Architecture (ER Diagram & SQL Scripts)](project-lis/database_en.md) — schema for orders, specimens, results, reagent lots, and `outbox_messages`.
