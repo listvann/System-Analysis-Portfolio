@@ -33,3 +33,4 @@ A comprehensive "To-Be" system design case focused on transitioning to a paperle
 * [Result Delivery API Spec (OpenAPI / Swagger) & Sequence Diagram](project-lis/api-results_en.md) — `POST /api/v1/webhook/lab-results` contract, response codes, and idempotency.
 * [REST vs. SOAP Comparison](architecture-notes/rest-soap-comparison_en.md) — rationale for choosing REST/Webhook + RabbitMQ for EHR integration.
 * [Asynchronous Messaging via Message Broker (RabbitMQ)](project-lis/message-broker_en.md) — Transactional Outbox, retry queues, and DLQ handling.
+* [Postman API Testing](project-lis/postman/api-testing_en.md) — request collection, header assertions, and Mock Server error runs for `POST /api/v1/webhook/lab-results`.
