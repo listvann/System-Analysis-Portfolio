@@ -28,6 +28,7 @@ A comprehensive "To-Be" system design case focused on transitioning to a paperle
 * [User Stories & Use Cases](requirements/use-cases_en.md) — specimen accessioning, result validation flows, and acceptance criteria.
 * [Non-Functional Requirements (NFR)](requirements/nfr_en.md) — morning peak performance, EHR outage resilience, and HIPAA / GDPR data safeguards.
 * [BSA & Data View for LIS Integration](project-lis/bsa-data-overview_en.md) – operational metrics, TAT/SLA, data quality checks, and business value of the LIS-to-EHR workflow.
+* [Requirements Traceability Matrix (RTM)](project-lis/traceability-matrix_en.md) – end-to-end mapping from business rules to DB schema, API contract, RabbitMQ queues, SQL checks, and Postman tests.
 
 **System Architecture & Integration Design:**
 * [Database Architecture (ER Diagram & SQL Scripts)](project-lis/database_en.md) — schema for orders, specimens, results, reagent lots, and `outbox_messages`.
