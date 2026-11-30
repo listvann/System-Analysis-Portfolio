@@ -32,3 +32,4 @@
 * [Спецификация интеграции: передача результатов (OpenAPI / Swagger) и Sequence-диаграмма](project-lis/api-results.md) — контракт вебхука `POST /api/v1/webhook/lab-results`, коды ответов и идемпотентность.
 * [Сравнение REST и SOAP](architecture-notes/rest-soap-comparison.md) — обоснование выбора REST/Webhook + RabbitMQ для интеграции с МИС.
 * [Асинхронное взаимодействие сервисов через брокер сообщений (RabbitMQ)](project-lis/message-broker.md) — Transactional Outbox, очереди повторов и разбор ошибок через DLQ.
+* [Проверка API в Postman](project-lis/postman/api-testing.md) — коллекция запросов, автотесты заголовков и прогон ошибок `POST /api/v1/webhook/lab-results` на Mock Server.
