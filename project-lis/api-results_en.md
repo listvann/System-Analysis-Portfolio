@@ -70,7 +70,7 @@
 | Parameter | Type | Required | Description |
 | :--- | :--- | :--- | :--- |
 | `message_id` | UUID (String) | Yes | Unique message identifier to ensure idempotency. |
-| `iln` | String | Yes | Identification Personal Number (Order Number). |
+| `iln` | String | Yes | Order Number / Visit ID. |
 | `collection_datetime` | DateTime | Yes | Actual date and time of specimen collection (ISO 8601). |
 | `patient.gender` | String | Yes | Patient's gender (M/F). Critical for defining the `reference_range`. |
 | `results[].value` | String | Yes | The actual test result value. |
