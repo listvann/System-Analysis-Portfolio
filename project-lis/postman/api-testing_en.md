@@ -1,11 +1,11 @@
 # Webhook Contract Testing in Postman (Mock Server)
 
-I put together `lis-webhook-collection.json` to test the LIS-to-MIS lab results webhook (`POST /api/v1/webhook/lab-results`) and give developers and QA a working reference for headers, payloads, and error handling.
+I put together `lis-webhook-collection.json` to test the LIS-to-EHR lab results webhook (`POST /api/v1/webhook/lab-results`) and give developers and QA a working reference for headers, payloads, and error handling.
 
 ## What's Inside
 
 * **Variables:** `baseUrl`, `authToken`, `messageId` (event UUID), and `iln` (12-digit sample/order ID).
-* **Pre-request Script:** generates a fresh `X-Request-ID` on every HTTP attempt to trace individual retries, while keeping `X-Idempotency-Key` (`{{messageId}}`) fixed so the MIS can catch and reject duplicate deliveries.
+* **Pre-request Script:** generates a fresh `X-Request-ID` on every HTTP attempt to trace individual retries, while keeping `X-Idempotency-Key` (`{{messageId}}`) fixed so the EHR can catch and reject duplicate deliveries.
 * **Response Assertions (Tests):** checks that the HTTP status matches the OpenAPI spec and that the response body parses as valid JSON.
 * **Saved Examples (Mock Responses):** `200`, `400`, `401`, `404`, `409`, and `500`.
 
