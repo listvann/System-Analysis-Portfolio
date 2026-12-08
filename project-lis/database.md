@@ -87,6 +87,17 @@
 | `validated_by` | VARCHAR(100) | — | ФИО врача КДЛ, подтвердившего результат |
 | `validated_at` | TIMESTAMP | — | Дата и время валидации результата |
 
+**`Outbox_messages`** (Исходящие события для брокера / Transactional Outbox)
+| Поле | Тип данных | Ключ | Описание |
+| :--- | :--- | :--- | :--- |
+| `message_id` | UUID | PK | Уникальный ID события (передаётся в `payload` и в заголовок `X-Idempotency-Key`) |
+| `iln` | VARCHAR(12) | Index | Номер заказа (`Orders.iln`), по которому произошло событие |
+| `event_type` | VARCHAR(50) | — | Тип события (`'result.validated'`) |
+| `payload` | JSONB | — | Готовый JSON-пакет результата для отправки в МИС |
+| `status` | VARCHAR(20) | Index | Статус обработки (`'NEW'` — ждёт отправки, `'PUBLISHED'` — передано в RabbitMQ) |
+| `created_at` | TIMESTAMP | — | Время фиксации события в БД |
+| `published_at` | TIMESTAMP | — | Время подтверждения приёма брокером (`NULL` до публикации) |    
+
 *(Примечание: PK — Primary Key, FK — Foreign Key)*
 
 ---
