@@ -1,14 +1,14 @@
 {
   "info": {
-    "name": "LIS -> MIS/EHR Lab Results Webhook",
+    "name": "LIS -> EHR Lab Results Webhook",
     "_postman_id": "a1b2c3d4-e5f6-4789-9012-3456789abcde",
-    "description": "Коллекция для проверки интеграции передачи валидированных результатов из ЛИС в МИС/EHR (POST /api/v1/webhook/lab-results), включая идемпотентность и обработку ошибок.",
+    "description": "Integration test collection for delivering validated lab results from LIS to EHR (POST /api/v1/webhook/lab-results), covering idempotency headers and error handling.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
     {
       "key": "baseUrl",
-      "value": "https://api.mis-example.local",
+      "value": "https://stage-api.clinic-network.com",
       "type": "string"
     },
     {
@@ -18,12 +18,12 @@
     },
     {
       "key": "messageId",
-      "value": "550e8400-e29b-41d4-a716-446655440000",
+      "value": "a1b2c3d4-e5f6-7890-abcd-1234567890ab",
       "type": "string"
     },
     {
       "key": "iln",
-      "value": "261125000142",
+      "value": "123456789101",
       "type": "string"
     }
   ],
@@ -45,11 +45,11 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('Status code is valid webhook response', function () {",
+              "pm.test('Status code matches OpenAPI contract', function () {",
               "    pm.expect(pm.response.code).to.be.oneOf([200, 400, 401, 404, 409, 500]);",
               "});",
               "",
-              "pm.test('Response is JSON', function () {",
+              "pm.test('Response body is valid JSON', function () {",
               "    pm.response.to.be.json;",
               "});"
             ]
@@ -70,17 +70,17 @@
           {
             "key": "X-Idempotency-Key",
             "value": "{{messageId}}",
-            "description": "Фиксированный UUID события (не меняется при ретраях)"
+            "description": "Fixed event UUID (preserved across all retries)"
           },
           {
             "key": "X-Request-ID",
             "value": "{{currentRequestId}}",
-            "description": "Уникальный UUID каждой конкретной HTTP-попытки"
+            "description": "Unique UUID generated fresh for each HTTP attempt"
           }
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"message_id\": \"{{messageId}}\",\n  \"iln\": \"{{iln}}\",\n  \"order_status\": \"COMPLETED\",\n  \"results\": [\n    {\n      \"test_code\": \"PCR-COV2-RNA\",\n      \"status\": \"VALIDATED\",\n      \"value\": \"Не обнаружено\",\n      \"validated_at\": \"2026-11-25T10:15:28+03:00\"\n    }\n  ]\n}"
+          "raw": "{\n  \"message_id\": \"{{messageId}}\",\n  \"iln\": \"{{iln}}\",\n  \"order_status\": \"COMPLETED\",\n  \"collection_datetime\": \"2026-10-19T08:30:00Z\",\n  \"patient\": {\n    \"full_name\": \"Ivan Ivanov\",\n    \"dob\": \"1990-05-15\",\n    \"gender\": \"M\",\n    \"phone\": \"+15551234567\"\n  },\n  \"laboratory\": {\n    \"legal_name\": \"National Diagnostics Network LLC\",\n    \"department\": \"Molecular Diagnostics (PCR)\"\n  },\n  \"results\": [\n    {\n      \"test_code\": \"PCR-COV-19\",\n      \"test_name\": \"SARS-CoV-2 RNA (COVID-19)\",\n      \"test_status\": \"VALIDATED\",\n      \"value\": \"Not Detected\",\n      \"reference_range\": \"Not Detected\",\n      \"unit\": \"\"\n    }\n  ],\n  \"validation\": {\n    \"doctor_full_name\": \"Dr. Alice Smith\",\n    \"validated_datetime\": \"2026-10-19T14:45:00Z\"\n  }\n}"
         },
         "url": {
           "raw": "{{baseUrl}}/api/v1/webhook/lab-results",
@@ -107,12 +107,12 @@
               },
               {
                 "key": "X-Idempotency-Key",
-                "value": "550e8400-e29b-41d4-a716-446655440000"
+                "value": "a1b2c3d4-e5f6-7890-abcd-1234567890ab"
               }
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"message_id\": \"550e8400-e29b-41d4-a716-446655440000\",\n  \"iln\": \"261125000142\",\n  \"order_status\": \"COMPLETED\",\n  \"results\": [\n    {\n      \"test_code\": \"PCR-COV2-RNA\",\n      \"status\": \"VALIDATED\",\n      \"value\": \"Не обнаружено\",\n      \"validated_at\": \"2026-11-25T10:15:28+03:00\"\n    }\n  ]\n}"
+              "raw": "{\n  \"message_id\": \"a1b2c3d4-e5f6-7890-abcd-1234567890ab\",\n  \"iln\": \"123456789101\",\n  \"order_status\": \"COMPLETED\",\n  \"collection_datetime\": \"2026-10-19T08:30:00Z\",\n  \"patient\": {\n    \"full_name\": \"Ivan Ivanov\",\n    \"dob\": \"1990-05-15\",\n    \"gender\": \"M\",\n    \"phone\": \"+15551234567\"\n  },\n  \"laboratory\": {\n    \"legal_name\": \"National Diagnostics Network LLC\",\n    \"department\": \"Molecular Diagnostics (PCR)\"\n  },\n  \"results\": [\n    {\n      \"test_code\": \"PCR-COV-19\",\n      \"test_name\": \"SARS-CoV-2 RNA (COVID-19)\",\n      \"test_status\": \"VALIDATED\",\n      \"value\": \"Not Detected\",\n      \"reference_range\": \"Not Detected\",\n      \"unit\": \"\"\n    }\n  ],\n  \"validation\": {\n    \"doctor_full_name\": \"Dr. Alice Smith\",\n    \"validated_datetime\": \"2026-10-19T14:45:00Z\"\n  }\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/v1/webhook/lab-results",
@@ -136,7 +136,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"status\": \"ACCEPTED\",\n  \"message_id\": \"550e8400-e29b-41d4-a716-446655440000\",\n  \"iln\": \"261125000142\"\n}"
+          "body": "{\n  \"status\": \"success\",\n  \"message\": \"Results successfully accepted by EHR.\"\n}"
         },
         {
           "name": "400 Bad Request - Validation Error",
@@ -150,7 +150,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"message_id\": \"550e8400-e29b-41d4-a716-446655440000\",\n  \"iln\": \"INVALID\",\n  \"order_status\": \"COMPLETED\",\n  \"results\": []\n}"
+              "raw": "{\n  \"message_id\": \"a1b2c3d4-e5f6-7890-abcd-1234567890ab\",\n  \"iln\": \"INVALID\",\n  \"order_status\": \"COMPLETED\",\n  \"results\": []\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/v1/webhook/lab-results",
@@ -174,7 +174,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"error_code\": \"VALIDATION_ERROR\",\n  \"message\": \"Field 'iln' must be a 12-digit string and 'results' must not be empty\"\n}"
+          "body": "{\n  \"error_code\": \"VALIDATION_ERROR\",\n  \"message\": \"Invalid iln format (exactly 12 digits expected).\"\n}"
         },
         {
           "name": "401 Unauthorized - Invalid Token",
@@ -212,7 +212,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"error_code\": \"UNAUTHORIZED\",\n  \"message\": \"Missing or invalid bearer token\"\n}"
+          "body": "{\n  \"error_code\": \"UNAUTHORIZED\",\n  \"message\": \"Invalid or expired authentication token.\"\n}"
         },
         {
           "name": "404 Not Found - Order ILN Not Found",
@@ -226,7 +226,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"message_id\": \"550e8400-e29b-41d4-a716-446655440000\",\n  \"iln\": \"999999999999\",\n  \"order_status\": \"COMPLETED\",\n  \"results\": [\n    {\n      \"test_code\": \"PCR-COV2-RNA\",\n      \"status\": \"VALIDATED\",\n      \"value\": \"Не обнаружено\",\n      \"validated_at\": \"2026-11-25T10:15:28+03:00\"\n    }\n  ]\n}"
+              "raw": "{\n  \"message_id\": \"a1b2c3d4-e5f6-7890-abcd-1234567890ab\",\n  \"iln\": \"999999999999\",\n  \"order_status\": \"COMPLETED\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/v1/webhook/lab-results",
@@ -250,7 +250,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"error_code\": \"ORDER_NOT_FOUND\",\n  \"message\": \"Order with iln 999999999999 was not found in target system\"\n}"
+          "body": "{\n  \"error_code\": \"ORDER_NOT_FOUND\",\n  \"message\": \"Order with ILN 999999999999 not found in EHR.\"\n}"
         },
         {
           "name": "409 Conflict - Duplicate Idempotency Key",
@@ -263,7 +263,7 @@
               },
               {
                 "key": "X-Idempotency-Key",
-                "value": "550e8400-e29b-41d4-a716-446655440000"
+                "value": "a1b2c3d4-e5f6-7890-abcd-1234567890ab"
               }
             ],
             "url": {
@@ -288,7 +288,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"error_code\": \"DUPLICATE_MESSAGE\",\n  \"message\": \"Event with X-Idempotency-Key 550e8400-e29b-41d4-a716-446655440000 has already been processed\"\n}"
+          "body": "{\n  \"error_code\": \"DUPLICATE_REQUEST\",\n  \"message\": \"Message with the specified X-Idempotency-Key has already been processed.\"\n}"
         },
         {
           "name": "500 Internal Server Error - Downstream Failure",
@@ -322,7 +322,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"error_code\": \"INTERNAL_ERROR\",\n  \"message\": \"Temporary database lock on receiver side, retry later\"\n}"
+          "body": "{\n  \"error_code\": \"INTERNAL_SERVER_ERROR\",\n  \"message\": \"Temporary processing error on the EHR side.\"\n}"
         }
       ]
     }
