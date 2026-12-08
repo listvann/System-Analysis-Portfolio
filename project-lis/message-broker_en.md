@@ -46,22 +46,39 @@ The result payload follows the `LabResultPayload` schema in [api-results-swagger
 
 ```json
 {
-  "message_id": "550e8400-e29b-41d4-a716-446655440000",
+  "message_id": "a1b2c3d4-e5f6-7890-abcd-1234567890ab",
   "event_type": "result.validated",
-  "occurred_at": "2026-11-25T10:15:30Z",
+  "occurred_at": "2026-10-19T14:45:02Z",
   "retry_count": 0,
   "payload": {
-    "message_id": "550e8400-e29b-41d4-a716-446655440000",
-    "iln": "261125000142",
+    "message_id": "a1b2c3d4-e5f6-7890-abcd-1234567890ab",
+    "iln": "123456789101",
     "order_status": "IN_PROGRESS",
+    "collection_datetime": "2026-10-19T08:30:00Z",
+    "patient": {
+      "full_name": "Ivan Ivanov",
+      "dob": "1990-05-15",
+      "gender": "M",
+      "phone": "+15551234567"
+    },
+    "laboratory": {
+      "legal_name": "National Diagnostics Network LLC",
+      "department": "Molecular Diagnostics (PCR)"
+    },
     "results": [
       {
-        "test_code": "PCR-COV2-RNA",
-        "status": "VALIDATED",
-        "value": "Not detected",
-        "validated_at": "2026-11-25T10:15:28Z"
+        "test_code": "PCR-COV-19",
+        "test_name": "SARS-CoV-2 RNA (COVID-19)",
+        "test_status": "VALIDATED",
+        "value": "Not Detected",
+        "reference_range": "Not Detected",
+        "unit": ""
       }
-    ]
+    ],
+    "validation": {
+      "doctor_full_name": "Dr. Alice Smith",
+      "validated_datetime": "2026-10-19T14:45:00Z"
+    }
   }
 }
 ```
