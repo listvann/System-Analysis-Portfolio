@@ -46,22 +46,39 @@
 
 ```json
 {
-  "message_id": "550e8400-e29b-41d4-a716-446655440000",
+  "message_id": "a1b2c3d4-e5f6-7890-abcd-1234567890ab",
   "event_type": "result.validated",
-  "occurred_at": "2026-11-25T10:15:30+03:00",
+  "occurred_at": "2026-10-19T14:45:02Z",
   "retry_count": 0,
   "payload": {
-    "message_id": "550e8400-e29b-41d4-a716-446655440000",
-    "iln": "261125000142",
+    "message_id": "a1b2c3d4-e5f6-7890-abcd-1234567890ab",
+    "iln": "123456789101",
     "order_status": "IN_PROGRESS",
+    "collection_datetime": "2026-10-19T08:30:00Z",
+    "patient": {
+      "full_name": "Иванов Иван Иванович",
+      "dob": "1990-05-15",
+      "gender": "M",
+      "phone": "+79991234567"
+    },
+    "laboratory": {
+      "legal_name": "ООО 'Медицинский центр'",
+      "department": "Отдел молекулярной диагностики (ПЦР)"
+    },
     "results": [
       {
-        "test_code": "PCR-COV2-RNA",
-        "status": "VALIDATED",
+        "test_code": "PCR-COV-19",
+        "test_name": "РНК SARS-CoV-2 (COVID-19)",
+        "test_status": "VALIDATED",
         "value": "Не обнаружено",
-        "validated_at": "2026-11-25T10:15:28+03:00"
+        "reference_range": "Не обнаружено",
+        "unit": ""
       }
-    ]
+    ],
+    "validation": {
+      "doctor_full_name": "Смирнова А.В.",
+      "validated_datetime": "2026-10-19T14:45:00Z"
+    }
   }
 }
 ```
