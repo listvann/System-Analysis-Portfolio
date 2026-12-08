@@ -86,6 +86,17 @@ The core of the system is a barcode generation algorithm that automates specimen
 | `validated_by` | VARCHAR(100) | — | Full name of the authorizing Clinical Pathologist |
 | `validated_at` | TIMESTAMP | — | Validation timestamp |
 
+**`Outbox_messages`** (Outbound Events / Transactional Outbox)
+| Field | Data Type | Key | Description |
+| :--- | :--- | :--- | :--- |
+| `message_id` | UUID | PK | Unique event ID (passed in `payload` and `X-Idempotency-Key` header) |
+| `iln` | VARCHAR(12) | Index | Order number (`Orders.iln`) linked to the event |
+| `event_type` | VARCHAR(50) | — | Event type (`'result.validated'`) |
+| `payload` | JSONB | — | Pre-built JSON payload for EHR webhook delivery |
+| `status` | VARCHAR(20) | Index | Processing status (`'NEW'` — pending, `'PUBLISHED'` — sent to RabbitMQ) |
+| `created_at` | TIMESTAMP | — | Timestamp when the event was persisted |
+| `published_at` | TIMESTAMP | — | Timestamp when RabbitMQ acknowledged publish (`NULL` while pending) |  
+
 *(Note: PK — Primary Key, FK — Foreign Key)*
 
 ---
